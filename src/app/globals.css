@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: #17231f;
+  background: #f7f5ef;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+@layer components {
+  .field {
+    @apply h-14 w-full rounded-2xl border border-line bg-white px-4 text-base text-ink outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand-soft;
+  }
+  .label { @apply mb-2 block text-sm font-bold text-ink; }
+  .primary-button {
+    @apply flex min-h-14 w-full items-center justify-center rounded-2xl bg-brand px-5 py-3.5 text-center text-base font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .secondary-button {
+    @apply flex min-h-12 items-center justify-center rounded-xl border border-line bg-white px-4 py-3 font-semibold text-ink transition hover:border-brand hover:text-brand;
+  }
+  .card { @apply rounded-[28px] border border-white/80 bg-white p-5 shadow-card sm:p-8; }
+  .admin-input { @apply h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,.45);
+  border-top-color: white;
+  border-radius: 9999px;
+  animation: spin .8s linear infinite;
+}
