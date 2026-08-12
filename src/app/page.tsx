@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import ApplyPage from "./apply/page";
 
-export default function HomePage() {
-  redirect("/apply");
-}
+export const dynamic = "force-dynamic";
+
+export default ApplyPage;

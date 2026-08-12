@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("candidate completes two-step funnel", async ({ page }) => {
   const phone = `900${String(Date.now()).slice(-7)}`;
-  await page.goto("/apply?source=hh&vacancy=test123&city=novosibirsk&utm_campaign=driver_1");
+  await page.goto("/?source=hh&vacancy=test123&city=novosibirsk&utm_campaign=driver_1");
   await expect(page.getByText("Шаг 1 из 2")).toBeVisible();
   await page.getByLabel("Имя").fill("Александр");
   await page.getByLabel("Телефон").fill(phone);
