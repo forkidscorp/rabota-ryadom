@@ -1,10 +1,10 @@
 # Работа рядом — MVP HR-воронки
 
-Полноценное web-приложение для сценария `источник → лендинг → анкета → Lead → qualification → серверный redirect → Pampadu → conversion`. Кандидат никогда не получает tracking URL в HTML: кнопка ведёт на `/go/[leadPublicId]`, где переход фиксируется и URL формируется сервером.
+Полноценное web-приложение для сценария `источник → лендинг → анкета → Lead → qualification → серверный redirect → Pampadu → conversion`. Публичная анкета размещается на GitHub Pages, а защищённая серверная часть хранит заявки и формирует партнёрские ссылки.
 
 ## Стек
 
-- Next.js 15 (App Router), React 19, TypeScript
+- Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS
 - Cloudflare D1 (SQLite) для постоянного хранения в production
 - Zod для входных данных
@@ -22,7 +22,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Откройте [http://localhost:3000/apply](http://localhost:3000/apply). Админ-панель: [http://localhost:3000/admin](http://localhost:3000/admin).
+Откройте [http://localhost:3000](http://localhost:3000). Админ-панель: [http://localhost:3000/admin](http://localhost:3000/admin).
 
 Локальная D1-база и default Offer инициализируются при первом обращении. Для изменения схемы выполните `npm run db:generate` и сохраните новую миграцию из `drizzle/`.
 
@@ -31,6 +31,7 @@ npm run dev
 | Переменная | Назначение |
 |---|---|
 | `APP_BASE_URL` | Публичный origin приложения, локально `http://localhost:3000` |
+| `PUBLIC_SITE_ORIGIN` | Origin публичной анкеты на GitHub Pages, без пути репозитория |
 | `ADMIN_PASSWORD` | Пароль входа в `/admin`; не попадает во frontend |
 | `SESSION_SECRET` | Длинная случайная строка для подписи HTTP-only cookie |
 | `APP_ENCRYPTION_KEY` | Длинный случайный ключ для AES-шифрования телефона и HMAC дедупликации |
@@ -78,7 +79,7 @@ GET /api/postback/pampadu?secret=YOUR_SECRET&lead_id=LEAD_UUID&conversion_id=con
 ## Ссылка для HH
 
 ```text
-https://your-domain.ru/apply?source=hh&vacancy=133648891&city=novosibirsk&utm_campaign=driver_1
+https://forkidscorp.github.io/rabota-ryadom/?source=hh&vacancy=133648891&city=novosibirsk&utm_campaign=driver_1
 ```
 
 Поддерживаются `source`, `vacancy`, `city`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`. Без `source` сохраняется `direct`. Город можно передать slug из `src/config/cities.ts` или его русским названием.
@@ -101,6 +102,7 @@ npm test
 npm run build
 npx playwright install chromium  # один раз
 npm run test:e2e
+npm run test:e2e:pages
 ```
 
 E2E использует локальную D1-среду и не открывает внешний Pampadu URL — тест проверяет внутренний `/go/[UUID]` и статус созданного Lead.
@@ -113,7 +115,8 @@ E2E использует локальную D1-среду и не открыва
 - `src/app/api/postback/pampadu` — conversion postback
 - `src/app/admin` — защищённая аналитика, лиды и офферы
 - `src/services` — qualification, offer routing, lead creation, URL builder, postback
-- `tests`, `e2e` — unit/integration и Playwright
+- `github-pages` — публичная статическая анкета и юридические страницы
+- `tests`, `e2e`, `e2e-pages` — unit/integration и Playwright
 
 ## Ограничения MVP
 

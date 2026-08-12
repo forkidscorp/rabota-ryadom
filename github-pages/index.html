@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Короткая анкета для подключения к партнёрам сервисов доставки." />
+    <title>Работа рядом — подработка курьером</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Работа рядом — к анкете"><span aria-hidden="true">Р</span>Работа рядом</a>
+      </header>
+
+      <section class="hero-grid">
+        <div class="intro">
+          <div class="eyebrow"><i aria-hidden="true"></i>Короткая анкета · около минуты</div>
+          <h1>Работа курьером в вашем городе</h1>
+          <p class="lead">Свободное расписание. Можно выполнять доставки пешком, на велосипеде или автомобиле.</p>
+          <ul class="benefits">
+            <li><span>✓</span>Гибкое расписание</li>
+            <li><span>✓</span>Пешком, на велосипеде или авто</li>
+            <li><span>✓</span>Помощь с подключением</li>
+          </ul>
+          <p class="disclaimer">Мы помогаем кандидатам подключаться к партнёрам сервисов доставки. Условия сотрудничества зависят от выбранного сервиса и города.</p>
+        </div>
+
+        <section id="form-card" class="card" aria-live="polite">
+          <form id="application-form" novalidate>
+            <div class="progress-block">
+              <div class="progress-label"><span id="step-label">Шаг 1 из 2</span><span id="progress-percent">50%</span></div>
+              <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+            </div>
+
+            <div id="step-one" class="form-step">
+              <div><h2>Давайте познакомимся</h2><p>Ответьте на несколько вопросов — это займёт около минуты.</p></div>
+              <div class="field-group">
+                <label for="name">Имя</label>
+                <input id="name" name="name" type="text" placeholder="Александр" autocomplete="given-name" />
+                <p class="error" data-error="name"></p>
+              </div>
+              <div class="field-group">
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+                <p class="error" data-error="phone"></p>
+              </div>
+              <div class="field-group">
+                <label for="city">Город</label>
+                <input id="city" name="city" type="text" list="city-options" placeholder="Начните вводить город" autocomplete="address-level2" />
+                <datalist id="city-options"></datalist>
+                <p class="error" data-error="city"></p>
+              </div>
+              <button id="next-step" class="primary-button" type="button">Продолжить →</button>
+            </div>
+
+            <div id="step-two" class="form-step" hidden>
+              <button id="previous-step" class="back-button" type="button">← Назад</button>
+              <h2>Ещё несколько вопросов</h2>
+              <div class="field-group">
+                <label for="age">Возраст</label>
+                <input id="age" name="age" type="number" inputmode="numeric" min="16" max="80" placeholder="25" />
+                <p class="error" data-error="age"></p>
+              </div>
+
+              <fieldset>
+                <legend>Как планируете выполнять доставки?</legend>
+                <div class="choice-grid three">
+                  <button type="button" class="choice" data-field="transport" data-value="car">🚗<span>На авто</span></button>
+                  <button type="button" class="choice" data-field="transport" data-value="bike">🚲<span>На велосипеде</span></button>
+                  <button type="button" class="choice" data-field="transport" data-value="walk">🚶<span>Пешком</span></button>
+                </div>
+                <p class="error" data-error="transport"></p>
+              </fieldset>
+
+              <fieldset>
+                <legend>Какой у вас смартфон?</legend>
+                <div class="choice-grid two">
+                  <button type="button" class="choice" data-field="device" data-value="android">Android</button>
+                  <button type="button" class="choice" data-field="device" data-value="ios">iPhone</button>
+                </div>
+                <p class="error" data-error="device"></p>
+              </fieldset>
+
+              <fieldset>
+                <legend>Выполняли заказы через Яндекс Еду или Яндекс Лавку раньше?</legend>
+                <div class="choice-grid">
+                  <button type="button" class="choice" data-field="previousYandexActivity" data-value="never">Никогда</button>
+                  <button type="button" class="choice" data-field="previousYandexActivity" data-value="more_than_60_days">Да, но последний заказ был больше 60 дней назад</button>
+                  <button type="button" class="choice" data-field="previousYandexActivity" data-value="less_than_60_days">Да, выполнял заказы в последние 60 дней</button>
+                </div>
+                <p class="error" data-error="previousYandexActivity"></p>
+              </fieldset>
+
+              <div class="honeypot" aria-hidden="true"><label for="website">Сайт</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+              <label class="consent-row">
+                <input id="consent" name="consent" type="checkbox" />
+                <span>Я согласен на обработку персональных данных и принимаю условия <a href="./privacy/" target="_blank">политики конфиденциальности</a> и <a href="./consent/" target="_blank">согласия</a>.</span>
+              </label>
+              <p class="error" data-error="consent"></p>
+              <div id="server-error" class="server-error" role="alert" hidden></div>
+              <div class="submit-wrap"><button id="submit-button" class="primary-button" type="submit">Отправить анкету</button></div>
+            </div>
+          </form>
+          <div id="result" class="result" hidden></div>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <span>© 2026 Работа рядом</span>
+        <nav><a href="./privacy/">Политика конфиденциальности</a><a href="./consent/">Согласие</a></nav>
+      </footer>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -7,7 +7,7 @@ export default defineConfig({
     environment: "node",
     globals: true,
     fileParallelism: false,
-    exclude: ["e2e/**", "node_modules/**", ".next/**"],
+    exclude: ["e2e/**", "e2e-pages/**", "node_modules/**", ".next/**"],
     setupFiles: ["./tests/setup.ts"],
     env: {
       APP_BASE_URL: "http://localhost:3000",
